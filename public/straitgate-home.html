@@ -25,33 +25,36 @@ padding:0;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.page{width:100%;margin:0;background:#fff;border-radius:0;padding:clamp(20px,4.5vw,64px) clamp(20px,5.8vw,72px) clamp(24px,4vw,56px)}
-header{display:flex;justify-content:space-between;align-items:center}
+.page{width:100%;margin:0;background:#fff;border-radius:0;padding:clamp(20px,4.5vw,64px) clamp(20px,5.8vw,72px) clamp(24px,4vw,56px);overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
 .logo{font-size:clamp(20px,2.4vw,26px);font-weight:500;letter-spacing:-.04em}
 nav{display:flex;gap:clamp(14px,2.2vw,26px);align-items:center;font-size:12px}
 nav a.on{border-bottom:1px solid var(--ink)}
 nav svg{width:15px;height:15px}
+.menu-toggle{display:none;border:1px solid var(--ink);background:var(--surface,#fff);color:var(--ink);border-radius:999px;width:36px;height:32px;padding:0;font-size:18px;line-height:1;margin-left:auto}
 .bag{display:inline-flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;height:34px;padding:0 clamp(16px,2.2vw,26px);border-radius:999px;font-size:11px;border:1px solid var(--ink);background:#fff;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 clamp(16px,2.2vw,26px);border-radius:999px;font-size:11px;border:1px solid var(--ink);background:#fff;transition:background .2s}
 .btn.l{background:var(--lime);border-color:var(--lime)}
 .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.l:hover{background:var(--ink);color:var(--lime)}
 .eyebrow{font-size:11px;color:var(--mute);margin:0 0 14px}
-h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.055em;line-height:1}
-h1{font-size:clamp(52px,11.6vw,132px)}
-h2{font-size:clamp(38px,7vw,84px)}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.055em;line-height:1.02;overflow-wrap:anywhere}
+h1{font-size:clamp(46px,11.6vw,132px)}
+h2{font-size:clamp(32px,7vw,84px)}
 h3{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.03em}
 p{margin:0}
-.lead{font-size:clamp(16px,2vw,22px);line-height:1.3;letter-spacing:-.02em;max-width:34em}
-.hero{text-align:center;padding:clamp(56px,11vw,140px) 0 clamp(36px,6vw,72px)}
+.lead{font-size:clamp(15px,2vw,22px);line-height:1.35;letter-spacing:-.02em;max-width:34em}
+.hero{text-align:center;padding:clamp(44px,10vw,130px) 0 clamp(32px,6vw,64px)}
 .hero h1{max-width:9em;margin:0 auto}
-.hero .lead{margin:clamp(18px,3vw,32px) auto 0;color:#444}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(22px,3.4vw,36px)}
-.stage{background:var(--tile);border-radius:16px;aspect-ratio:2.2/1;display:grid;place-items:center;overflow:hidden}
+.hero .lead{margin:clamp(16px,3vw,30px) auto 0;color:#444}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(20px,3.4vw,34px)}
+.stage{background:var(--tile);border-radius:16px;display:grid;place-items:center;overflow:hidden}
 .stage svg{width:min(100%,760px);height:100%}
-.stage img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,20px);width:100%;height:100%;padding:clamp(10px,1.8vw,20px);box-sizing:border-box}
-.hero-trio img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.stage img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block}
+.hero-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);width:100%;padding:clamp(14px,2.2vw,28px);box-sizing:border-box;align-items:stretch}
+.hero-card{background:var(--surface,#fff);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.hero-card img{width:100%;height:100%;object-fit:contain;border-radius:8px;display:block}
+.hero-card.wide img{object-fit:cover;object-position:center}
 .trust{border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:28px 0 30px;margin-top:clamp(28px,5vw,58px)}
 .trust h2{font-size:12px;letter-spacing:-.01em;margin:0 0 22px;text-align:center;color:#555;font-weight:400}
 .trust-list{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:24px}
@@ -59,50 +62,70 @@ p{margin:0}
 .trust-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #222;border-radius:50%;font-size:10px;font-weight:500;letter-spacing:-.04em;flex:none}
 .trust-name{font-size:clamp(12px,1.5vw,16px);font-weight:500;letter-spacing:-.03em}
 .trust-name small{display:block;font-size:9px;color:#777;font-weight:400;letter-spacing:0;margin-top:3px}
-.sec{padding-top:clamp(70px,12vw,150px)}
+.sec{padding-top:clamp(56px,10vw,140px)}
 .big{max-width:12em}
-.mission{background:var(--lime);border-radius:16px;padding:clamp(30px,6vw,80px);margin-top:clamp(70px,12vw,150px)}
-.mission h2{max-width:11em}
-.mission p{margin-top:clamp(18px,3vw,32px);max-width:32em;font-size:clamp(15px,1.8vw,20px);line-height:1.3;letter-spacing:-.02em}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,40px) clamp(14px,2.4vw,30px);margin-top:clamp(28px,4vw,50px)}
+.mission{background:var(--lime);border-radius:16px;padding:clamp(26px,6vw,80px);margin-top:clamp(56px,10vw,140px)}
+.mission h2{max-width:11em;color:#0a0a0a}
+.mission p{margin-top:clamp(16px,3vw,30px);max-width:32em;font-size:clamp(15px,1.8vw,20px);line-height:1.35;letter-spacing:-.02em;color:#1a1a1a}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.2vw,40px) clamp(14px,2.4vw,30px);margin-top:clamp(24px,4vw,50px)}
 .cols p{font-size:13px;line-height:1.45;color:#444;margin-top:10px}
-.num{font-size:clamp(56px,9vw,112px);letter-spacing:-.06em;line-height:1;font-weight:400}
+.num{font-size:clamp(48px,9vw,112px);letter-spacing:-.06em;line-height:1;font-weight:400}
 .cols .num+p{color:var(--mute);font-size:12px}
-.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.4vw,30px);margin-top:clamp(28px,4vw,50px)}
-.pc{background:var(--tile);border-radius:16px;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;min-height:clamp(340px,42vw,520px)}
-.pc p{font-size:13px;color:#444;margin-top:8px;max-width:22em;line-height:1.4}
-.pc .links{display:flex;gap:18px;margin-top:16px;font-size:12px}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,30px);margin-top:clamp(24px,4vw,50px)}
+.pc{background:var(--tile);border-radius:16px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
+.pc p{font-size:13px;color:#444;margin-top:8px;max-width:26em;line-height:1.45}
+.pc .links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:12px}
 .pc .links a:hover{text-decoration:underline}
-.pc .art{flex:1;display:grid;place-items:center;margin-top:18px;border-radius:12px;overflow:hidden}
+.pc .art{flex:1;display:flex;align-items:center;justify-content:center;margin-top:18px;padding:12px;border-radius:12px;background:var(--surface,#fff);overflow:hidden;min-height:260px}
 .pc .art svg{width:min(100%,260px);height:auto;max-height:240px}
-.pc .art img{width:100%;height:clamp(220px,28vw,320px);object-fit:cover;border-radius:12px;display:block}
+.pc .art img{width:100%;height:clamp(260px,32vw,380px);object-fit:contain;border-radius:8px;display:block}
 .pc.dark{background:var(--ink);color:#fff}.pc.dark p{color:#bbb}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;margin-top:clamp(28px,4vw,50px)}
-.row2 .stage{aspect-ratio:1/.9}
+.pc.dark .art{background:#1d1d1d}
+.pc.dark .art img{object-fit:cover;border-radius:8px}
+.row2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(22px,5vw,70px);align-items:center;margin-top:clamp(24px,4vw,50px)}
+.row2 .stage{padding:clamp(14px,2.2vw,24px);aspect-ratio:auto}
+.row2 .stage img{width:100%;max-height:480px;object-fit:contain;border-radius:12px}
 .list{display:grid;gap:0}
-.list div{padding:16px 0;border-top:1px solid #ddd;display:flex;justify-content:space-between;gap:20px;font-size:14px;letter-spacing:-.01em}
+.list div{padding:16px 0;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;letter-spacing:-.01em}
 .list div span{color:var(--mute);font-size:12px;text-align:right}
-.final{text-align:center;padding:clamp(70px,12vw,150px) 0 0}
-.news{margin-top:clamp(70px,13vw,160px);font-size:clamp(13px,1.4vw,15px);line-height:1.25}
+.final{text-align:center;padding:clamp(56px,10vw,140px) 0 0}
+.news{margin-top:clamp(56px,11vw,140px);font-size:clamp(13px,1.4vw,15px);line-height:1.25}
 .news p{margin:0 0 14px}
-.sign{display:flex;gap:6px;max-width:300px}
-.sign input{flex:1;min-width:0;height:34px;border:1px solid #9a9a9a;border-radius:999px;padding:0 16px;font:inherit;font-size:10px;outline-offset:2px}
-.sign button{border:0;background:var(--lime);border-radius:999px;height:34px;padding:0 28px;font-size:11px}
+.sign{display:flex;gap:6px;max-width:340px}
+.sign input{flex:1;min-width:0;height:36px;border:1px solid #9a9a9a;border-radius:999px;padding:0 16px;font:inherit;font-size:11px;outline-offset:2px}
+.sign button{border:0;background:var(--lime);border-radius:999px;height:36px;padding:0 26px;font-size:11px}
 footer{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:24px;margin-top:clamp(20px,3vw,34px)}
-.fbig{font-size:clamp(64px,13vw,150px);font-weight:400;letter-spacing:-.06em;line-height:.9;margin:0;overflow:hidden;padding-bottom:.08em}
-.flinks{display:flex;gap:clamp(16px,2.4vw,30px);font-size:10px;padding-bottom:10px}
-.soc{display:flex;gap:26px;padding-bottom:10px;font-size:10px}
+.fbig{font-size:clamp(52px,13vw,150px);font-weight:400;letter-spacing:-.06em;line-height:.9;margin:0;overflow:hidden;padding-bottom:.08em}
+.flinks{display:flex;flex-wrap:wrap;gap:10px clamp(14px,2.4vw,28px);font-size:11px;padding-bottom:10px}
+.soc{display:flex;gap:22px;padding-bottom:10px;font-size:11px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .js .rv.in{opacity:1;transform:none}
-@media (max-width:900px){.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+ .cols{grid-template-columns:1fr 1fr}
+ .hero-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+}
 @media (max-width:700px){
- .prods,.row2{grid-template-columns:1fr}
- .cols{grid-template-columns:1fr}
- .stage{aspect-ratio:1.5/1}
- .trust-list{grid-template-columns:1fr;gap:16px}
- footer{grid-template-columns:1fr;gap:16px}
+ .page{padding:18px 16px 32px}
+ .menu-toggle{display:inline-grid;place-items:center}
+ nav{display:none;position:absolute;z-index:20;right:0;top:44px;min-width:185px;padding:16px;background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.16);flex-direction:column;align-items:stretch;gap:12px}
+ nav.open{display:flex}
+ nav a{padding:4px 0}
+ .hero{padding:36px 0 28px}
+ .cta .btn{flex:1 1 auto;min-width:140px}
+ .hero-trio{grid-template-columns:1fr;gap:12px;padding:12px}
+ .hero-card{aspect-ratio:4/3;max-height:340px}
+ .prods,.row2,.cols{grid-template-columns:1fr}
+ .pc{padding:18px}
+ .pc .art{min-height:220px;padding:10px}
+ .pc .art img{height:260px}
+ .row2 .stage img{max-height:360px}
+ .list div{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 0}
+ .list div span{text-align:left}
+ .trust-list{grid-template-columns:1fr;gap:14px}
+ .trust-item{justify-content:flex-start;padding:0 12px;text-align:left}
+ .sign{max-width:100%}
+ footer{grid-template-columns:1fr;gap:14px}
  .soc,.flinks{padding:0}
- nav{gap:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -113,18 +136,18 @@ footer{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:24px
 <div class="page">
 <header>
  <a class="logo" href="straitgate-home.html">Straitgate</a>
+ <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
  <nav aria-label="Main"><a class="on" href="straitgate-home.html">Home</a><a href="straitgate-catalog.html">Catalog</a><a href="#about">About</a><a href="straitgate-account.html">Account</a>
   <a class="bag" href="/straitgate-cart.html">Cart <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="4.5" width="13" height="9.5" rx="1.5"/><path d="M5.5 4.5V3.5a2.5 2.5 0 0 1 5 0v1"/></svg></a></nav>
  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark mode">☾</button>
 </header>
 
 <section class="hero">
- <p class="eyebrow">Crafted in Lagos · Doors, gates &amp; custom furniture</p>
  <h1>Straitgate</h1>
  <p class="lead">From heavy-gauge iron entrance doors and smooth-gliding estate gates to bespoke chairs and furniture—crafted in our Lagos workshop to handle coastal humidity, daily traffic and modern living.</p>
  <div class="cta"><a class="btn l" href="straitgate-catalog.html">Explore the collection</a><a class="btn" href="metal-doors-furniture.html">Our craft &amp; furniture</a></div>
 </section>
-<div class="stage rv" role="img" aria-label="Straitgate luxury double entrance door, vertical-slat security door and architectural estate gate"><div class="hero-trio"><img src="/img/img0.jpg" alt="Straitgate double entrance door" fetchpriority="high" decoding="async"><img src="/img/img1.jpg" alt="Straitgate steel-and-wood vertical slat security door" fetchpriority="high" decoding="async"><img src="/img/img9.jpg" alt="Straitgate illuminated architectural estate gate" fetchpriority="high" decoding="async"></div></div>
+<div class="stage rv" role="img" aria-label="Straitgate luxury double entrance door, vertical-slat security door and architectural estate gate"><div class="hero-trio"><div class="hero-card"><img src="/img/img0.jpg" alt="Straitgate double entrance door" fetchpriority="high" decoding="async"></div><div class="hero-card"><img src="/img/img1.jpg" alt="Straitgate steel-and-wood vertical slat security door" fetchpriority="high" decoding="async"></div><div class="hero-card wide"><img src="/img/img9.jpg" alt="Straitgate illuminated architectural estate gate" fetchpriority="high" decoding="async"></div></div></div>
 
 <section class="trust" aria-labelledby="trust-title">
  <h2 id="trust-title">Commissioned by teams that take security and durability seriously</h2>
@@ -205,6 +228,7 @@ footer{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:24px
 </footer>
 </div>
 <script>
+document.getElementById('menuToggle').onclick=function(){var nav=document.querySelector('header nav'),open=nav.classList.toggle('open');this.setAttribute('aria-expanded',open);this.setAttribute('aria-label',open?'Close menu':'Open menu')};
 document.querySelector('.stage').setAttribute('aria-label','Straitgate security door, pedestrian gate and driveway gate');
 document.documentElement.classList.add('js');
 var els=document.querySelectorAll('.rv');

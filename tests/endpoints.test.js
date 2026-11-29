@@ -66,7 +66,7 @@ async function request(url, options = {}) {
       try { await request('/'); ready = true; break; } catch { await delay(100); }
     }
     assert.ok(ready, 'server did not start');
-    const pages = ['/', '/straitgate-home.html', '/straitgate-catalog.html', '/straitgate-product.html', '/straitgate-account.html', '/straitgate-account.js', '/straitgate-catalog-data.js', '/straitgate-product-data.js', '/straitgate-admin-login.html', '/straitgate-reset-password.html', '/straitgate-auth-modal.js', '/straitgate-theme.css', '/straitgate-theme.js', '/robots.txt', '/sitemap.xml'];
+    const pages = ['/', '/straitgate-home.html', '/straitgate-catalog.html', '/straitgate-product.html', '/straitgate-cart.html', '/straitgate-cart.js', '/straitgate-checkout.html', '/straitgate-checkout.js', '/straitgate-account.html', '/straitgate-account.js', '/straitgate-catalog-data.js', '/straitgate-product-data.js', '/straitgate-admin-login.html', '/straitgate-reset-password.html', '/straitgate-auth-modal.js', '/straitgate-theme.css', '/straitgate-theme.js', '/robots.txt', '/sitemap.xml'];
     for (const page of pages) {
       const res = await request(page);
       assert.equal(res.status, 200, page);
