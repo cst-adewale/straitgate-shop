@@ -117,14 +117,14 @@
 
         .menu-toggle {
             display: none;
-            border: 1px solid var(--ink);
-            background: var(--surface, #fff);
+            border: 0;
+            background: transparent;
             color: var(--ink);
-            border-radius: 999px;
-            width: 36px;
-            height: 32px;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
             padding: 0;
-            font-size: 18px;
+            font-size: 20px;
             line-height: 1;
             margin-left: auto
         }
@@ -611,13 +611,38 @@
         }
 
         @media (max-width:700px) {
+            html,
+            body {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw
+            }
+
             .page {
-                padding: 18px 16px 32px
+                padding: 18px 16px 32px;
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: hidden
+            }
+
+            header {
+                justify-content: flex-start;
+                gap: 6px
+            }
+
+            .logo {
+                margin-right: auto
             }
 
             .menu-toggle {
                 display: inline-grid;
-                place-items: center
+                place-items: center;
+                order: 2;
+                margin-left: 0
+            }
+
+            .theme-toggle {
+                order: 3
             }
 
             nav {
@@ -625,7 +650,7 @@
                 position: absolute;
                 z-index: 20;
                 right: 0;
-                top: 44px;
+                top: 42px;
                 min-width: 185px;
                 padding: 16px;
                 background: var(--surface, #fff);
@@ -646,7 +671,7 @@
             }
 
             .hero {
-                padding: 36px 0 28px
+                padding: 32px 0 24px
             }
 
             .cta .btn {
@@ -657,11 +682,11 @@
             .hero-trio {
                 grid-template-columns: 1fr;
                 gap: 14px;
-                padding: 12px
+                padding: 10px
             }
 
             .hero-card {
-                max-width: 400px;
+                max-width: 100%;
                 margin: 0 auto;
                 width: 100%;
                 padding: 6px
@@ -673,21 +698,28 @@
                 grid-template-columns: 1fr
             }
 
+            .row2 .stage {
+                width: 100%
+            }
+
             .pc {
-                padding: 18px
+                padding: 16px
             }
 
             .pc .art {
-                padding: 6px
+                padding: 6px;
+                width: 100%
             }
 
             .pc .art img {
-                max-height: 360px
+                max-height: 360px;
+                margin: 0 auto
             }
 
             .row2 .stage img {
                 max-width: 100%;
-                max-height: 400px
+                max-height: 400px;
+                margin: 0 auto
             }
 
             .list div {
