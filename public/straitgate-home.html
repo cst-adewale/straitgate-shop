@@ -206,7 +206,7 @@
 
         .hero {
             text-align: center;
-            padding: clamp(44px, 10vw, 130px) 0 clamp(32px, 6vw, 64px)
+            padding: clamp(24px, 5vw, 64px) 0 clamp(32px, 6vw, 64px)
         }
 
         .hero h1 {
@@ -251,9 +251,9 @@
         .hero-trio {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(12px, 2vw, 24px);
+            gap: clamp(16px, 2.4vw, 30px);
             width: 100%;
-            padding: clamp(14px, 2.2vw, 28px);
+            padding: clamp(10px, 1.4vw, 18px);
             box-sizing: border-box;
             align-items: stretch
         }
@@ -261,7 +261,7 @@
         .hero-card {
             background: var(--surface, #fff);
             border-radius: 14px;
-            padding: 10px;
+            padding: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -274,12 +274,13 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
-            border-radius: 8px;
+            object-position: center;
+            border-radius: 11px;
             display: block
         }
 
         .hero-card.wide img {
-            object-fit: cover;
+            object-fit: contain;
             object-position: center
         }
 
@@ -665,13 +666,14 @@
 
             .hero-trio {
                 grid-template-columns: 1fr;
-                gap: 12px;
-                padding: 12px
+                gap: 14px;
+                padding: 8px
             }
 
             .hero-card {
                 aspect-ratio: 4/3;
-                max-height: 340px
+                max-height: 340px;
+                padding: 3px
             }
 
             .prods,
@@ -759,17 +761,11 @@
             <nav aria-label="Main"><a class="on" href="straitgate-home.html">Home</a><a
                     href="straitgate-catalog.html">Catalog</a><a href="#about">About</a><a
                     href="straitgate-account.html">Account</a>
-                <a class="bag" href="/straitgate-cart.html">Cart <svg viewBox="0 0 16 16" fill="none"
-                        stroke="currentColor" stroke-width="1.2">
-                        <rect x="1.5" y="4.5" width="13" height="9.5" rx="1.5" />
-                        <path d="M5.5 4.5V3.5a2.5 2.5 0 0 1 5 0v1" />
-                    </svg></a>
             </nav>
             <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark mode">☾</button>
         </header>
 
         <section class="hero">
-            <p class="eyebrow">Crafted in Lagos · Doors, gates &amp; custom furniture</p>
             <h1>Straitgate</h1>
             <p class="lead">From heavy-gauge iron entrance doors and smooth-gliding estate gates to bespoke chairs and
                 furniture—crafted in our Lagos workshop to handle coastal humidity, daily traffic and modern living.</p>
@@ -807,22 +803,22 @@
 
         <section class="sec" id="about">
             <p class="eyebrow rv">How we build</p>
-            <h2 class="big rv">The first thing your guests touch—and the last thing an intruder gets past.</h2>
+            <h2 class="big rv">Made to welcome the people you love, and keep out the ones you don’t.</h2>
             <div class="cols">
                 <div class="rv">
                     <h3>Clean welds, honest weight</h3>
-                    <p>No paper-thin imported sheets or rattling frames. We fabricate with thick-gauge steel, seamless
-                        ground joints and balanced proportions that close with a quiet, solid thud.</p>
+                    <p>No paper-thin imported sheets or rattling frames. We build with thick-gauge steel, smooth ground
+                        joints and balanced hinges so every door closes with a quiet, solid feel.</p>
                 </div>
                 <div class="rv">
                     <h3>Treated for Lagos weather</h3>
-                    <p>Salt air and heavy rain eat cheap metalwork fast. Every door, gate and chair frame is anti-rust
-                        primed and finished to resist peeling, rust and fading year after year.</p>
+                    <p>Salt air and heavy rain ruin cheap metalwork fast. Every door, gate and chair frame is anti-rust
+                        primed and finished to stay clean without peeling, rusting or fading.</p>
                 </div>
                 <div class="rv">
                     <h3>Workshop to your doorstep</h3>
-                    <p>Pick your piece online with clear Naira pricing—no endless back-and-forth with roadside
-                        welders—and get it delivered straight to your home, estate or office.</p>
+                    <p>Choose your design online with clear Naira pricing, skip the endless back-and-forth, and have it
+                        delivered straight to your home, estate or office.</p>
                 </div>
             </div>
         </section>
@@ -941,7 +937,7 @@
             <p class="fbig">Straitgate</p>
             <div class="flinks" style="flex-wrap:wrap"><a href="straitgate-home.html">Home</a><a
                     href="straitgate-catalog.html">Catalog</a><a href="metal-doors-furniture.html">Doors &amp;
-                    Furniture</a><a href="#about">About</a><a href="/straitgate-cart.html">Cart</a><a
+                    Furniture</a><a href="#about">About</a><a
                     href="straitgate-account.html">Account</a><a href="/admin">Admin</a></div>
             <div class="soc"><a href="#" aria-label="Twitter">&#120143;</a><a href="#" aria-label="Google">G</a><a
                     href="#" aria-label="Facebook">f</a></div>
