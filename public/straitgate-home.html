@@ -235,11 +235,6 @@
             overflow: hidden
         }
 
-        .stage svg {
-            width: min(100%, 760px);
-            height: 100%
-        }
-
         .stage img {
             width: 100%;
             height: auto;
@@ -446,12 +441,6 @@
             line-height: 0;
             display: grid;
             place-items: center
-        }
-
-        .pc .art svg {
-            width: min(100%, 260px);
-            height: auto;
-            max-height: 240px
         }
 
         .pc .art img {
@@ -979,7 +968,6 @@
     </div>
     <script>
         document.getElementById('menuToggle').onclick = function () { var nav = document.querySelector('header nav'), open = nav.classList.toggle('open'); this.setAttribute('aria-expanded', open); this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu') };
-        document.querySelector('.stage').setAttribute('aria-label', 'Straitgate security door, pedestrian gate and driveway gate');
         document.documentElement.classList.add('js');
         var els = document.querySelectorAll('.rv');
         if ('IntersectionObserver' in window) {

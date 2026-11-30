@@ -1149,7 +1149,11 @@
     }
 
     footer {
-      border-top: 1px solid var(--line)
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center
     }
 
     #pa {
@@ -1190,13 +1194,6 @@
     }
 
     /* ── Responsive breakpoints ── */
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      align-items: center
-    }
-
     @media(max-width:1000px) {
       .g4 {
         grid-template-columns: repeat(2, minmax(0, 1fr))
@@ -1238,34 +1235,11 @@
         max-width: none !important;
         flex: none
       }
-
-      .calc-tile {
-        width: 100%;
-        max-width: 100%;
-        justify-self: stretch
-      }
-
-      .calc {
-        width: 100%;
-        max-width: 560px
-      }
     }
 
     @media(max-width:620px) {
-      .calc-tile {
-        width: 100%;
-        justify-self: stretch
-      }
-
       .calc {
-        width: 100%;
         max-width: none
-      }
-
-      .g2,
-      .g3,
-      .f {
-        grid-template-columns: 1fr
       }
 
       .g4 {
@@ -1628,7 +1602,6 @@
         '<div class="browse-grid" id="browseGrid">' + (items.length ? items.map(function (i) { var active = i.product ? [] : (DB.usage || []).filter(function (u) { return u.itemId === i.id && !u.returnedAt }); return '<article class="tile browse-card"><a class="card-link" href="/admin/' + (i.product ? 'products' : 'inventory') + '/' + i.id + '" aria-label="View details for ' + esc(i.name) + '"></a>' + browseImage(i.img, i.name) + ((i.images || []).length > 1 ? '<div class="bar">' + i.images.map(function (src) { return '<img src="' + esc(src) + '" alt="Picture of ' + esc(i.name) + '" loading="lazy" style="width:36px;height:36px;object-fit:cover;border-radius:5px">' }).join('') + '</div>' : '') + '<h3>' + esc(i.name) + '</h3><p>' + esc(i.product ? 'Shop product' : i.type === 'Product' ? 'Inventory product' : i.type) + ' · ' + esc(i.loc) + '</p><p>' + esc(i.sku || '') + '</p><p>' + (i.qty === null ? 'Stock not set' : i.qty + ' ' + esc(i.unit)) + '</p><p class="note">' + esc(i.acquiredAt || i.createdAt ? new Date(i.acquiredAt || i.createdAt).toLocaleString() : 'Date not set') + (i.broughtBy ? ' · Brought by ' + esc(i.broughtBy) : '') + '</p>' + (!i.product && ['Equipment', 'Tool'].includes(i.type) ? '' : '<div class="bar"><button class="btn l" type="button" data-quote-' + (i.product ? 'product' : 'inventory') + '="' + i.id + '">Add to quotation</button></div>') + (i.product ? '<div class="bar"><button class="btn sm" data-tab="product-browser">Manage stock</button></div>' : '<div class="bar"><button class="btn sm" data-adj="' + i.id + ':-1" aria-label="Decrease stock">−</button><button class="btn sm" data-adj="' + i.id + ':1" aria-label="Increase stock">+</button><button class="btn sm x" data-del="i:' + i.id + '">Remove</button></div>') + (!i.product && ['Equipment', 'Tool'].includes(i.type) ? '<div class="bar"><button class="btn sm" data-use-item="' + i.id + '">Use in form</button></div>' + active.map(function (u) { return '<div class="bar">' + esc(u.usedBy) + ' <button class="btn sm" data-return="' + u.id + '">Returned</button></div>' }).join('') : '') + '</article>' }).join('') : '<div class="tile empty">Nothing matches.</div>') + '</div>'
     };
     function detailImages(item) { var images = item.images?.length ? item.images : (item.img ? [item.img] : []); return '<div class="detail-gallery">' + (images.length ? images.map(function (src, index) { return '<a href="' + esc(src) + '" target="_blank" rel="noopener" aria-label="Open picture ' + (index + 1) + ' of ' + esc(item.name) + '"><img src="' + esc(src) + '" alt="' + esc(item.name) + ' picture ' + (index + 1) + '" loading="lazy"></a>' }).join('') : browseImage('', item.name)) + '</div>' }
-    function detailRow(label, value) { return '<div class="detail-row"><span>' + esc(label) + '</span><strong>' + esc(value == null || value === '' ? '—' : value) + '</strong></div>' }
     function localDateTime(value) { if (!value) return ''; var date = new Date(value); return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16) }
     V['product-detail'] = function () { var id = Number(location.pathname.split('/').pop()), p = DB.products.find(function (item) { return item.id === id }); if (!p) return '<div class="tile"><h2>Product not found</h2><a class="btn" href="/admin/products">Back to products</a></div>'; return '<div class="bar"><a class="btn sm" href="/admin/products">← All products</a></div><div class="grid g2 detail-layout"><div class="tile">' + detailImages(p) + '</div><div class="tile"><h2>Edit product</h2><div class="f"><div class="w"><label for="editName">Name</label><input id="editName" value="' + esc(p.name) + '"></div><div><label for="editCategory">Category</label><select id="editCategory">' + CATS.map(function (cat) { return '<option' + (cat === p.cat ? ' selected' : '') + '>' + esc(cat) + '</option>' }).join('') + '</select></div><div><label for="editOperation">Operation</label><input id="editOperation" value="' + esc(p.operation) + '"></div><div><label for="editPrice">Price (₦)</label><input id="editPrice" type="number" min="0" step="0.01" value="' + p.price + '"></div><div><label for="editStock">Amount in stock</label><input id="editStock" type="number" min="0" step="1" value="' + (p.stockQuantity === null ? '' : p.stockQuantity) + '"></div><div class="w"><label for="editDescription">Description</label><textarea id="editDescription">' + esc(p.desc) + '</textarea></div><div class="w"><label for="editImages">New pictures (optional, any image format — converted to sharp WebP)</label><input id="editImages" type="file" accept="image/*" multiple></div><div class="w"><label><input id="editRemovebg" type="checkbox" checked style="width:auto;height:auto"> Remove background from new pictures</label></div></div><div class="bar" style="margin-top:16px"><button class="btn l" type="button" id="saveProductDetails">Save changes</button><button class="btn" type="button" data-quote-product="' + p.id + '">Add to quotation</button><button class="btn sm x" type="button" data-del="p:' + p.id + '">Remove product</button></div></div></div>' };
     V['inventory-detail'] = function () { var id = Number(location.pathname.split('/').pop()), i = DB.inv.find(function (item) { return item.id === id }); if (!i) return '<div class="tile"><h2>Inventory item not found</h2><a class="btn" href="/admin/inventory">Back to inventory</a></div>'; var usage = (DB.usage || []).filter(function (u) { return u.itemId === id }); return '<div class="bar"><a class="btn sm" href="/admin/inventory">← All inventory</a></div><div class="grid g2 detail-layout"><div class="tile">' + detailImages(i) + '</div><div class="tile"><h2>Edit inventory item</h2><div class="f"><div class="w"><label for="editName">Name</label><input id="editName" value="' + esc(i.name) + '"></div><div><label for="editType">Type</label><select id="editType">' + ITYPES.map(function (type) { return '<option' + (type === i.type ? ' selected' : '') + '>' + esc(type) + '</option>' }).join('') + '</select></div><div><label for="editSku">SKU</label><input id="editSku" value="' + esc(i.sku) + '"></div><div><label for="editQty">Quantity</label><input id="editQty" type="number" min="0" step="0.01" value="' + i.qty + '"></div><div><label for="editUnit">Unit</label><input id="editUnit" value="' + esc(i.unit) + '"></div><div><label for="editMin">Reorder level</label><input id="editMin" type="number" min="0" step="0.01" value="' + i.min + '"></div><div><label for="editCost">Unit cost (₦)</label><input id="editCost" type="number" min="0" step="0.01" value="' + i.cost + '"></div><div class="w"><label for="editLocation">Location</label><input id="editLocation" value="' + esc(i.loc) + '"></div><div><label for="editBroughtBy">Brought by</label><input id="editBroughtBy" value="' + esc(i.broughtBy) + '"></div><div><label for="editAcquired">Acquired date and time</label><input id="editAcquired" type="datetime-local" value="' + localDateTime(i.acquiredAt) + '"></div><div class="w"><label for="editImages">New pictures (optional, any image format — converted to sharp WebP)</label><input id="editImages" type="file" accept="image/*" multiple></div></div><div class="bar" style="margin-top:16px"><button class="btn l" type="button" id="saveInventoryDetails">Save changes</button>' + (['Equipment', 'Tool'].includes(i.type) ? '' : '<button class="btn" type="button" data-quote-inventory="' + i.id + '">Add to quotation</button>') + '' + (['Equipment', 'Tool'].includes(i.type) ? '<button class="btn sm" type="button" data-use-item="' + i.id + '">Use in form</button>' : '') + '<button class="btn sm x" type="button" data-del="i:' + i.id + '">Remove item</button></div></div></div>' + (usage.length ? '<div class="tile" style="margin-top:16px"><h2>Usage history</h2><div class="tw"><table><thead><tr><th>Used by</th><th>Taken</th><th>Returned</th></tr></thead><tbody>' + usage.map(function (u) { return '<tr><td>' + esc(u.usedBy) + '</td><td>' + esc(new Date(u.takenAt).toLocaleString()) + '</td><td>' + esc(u.returnedAt ? new Date(u.returnedAt).toLocaleString() : 'Not returned') + '</td></tr>' }).join('') + '</tbody></table></div></div>' : '') };
