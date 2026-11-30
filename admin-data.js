@@ -107,7 +107,18 @@ async function mutate(kind, action, input) {
     if (previous&&!previous.rows.length) throw new TypeError('Item not found.');
     const keys=[];
     try {
-      for (const image of images) keys.push(await r2.uploadJpeg(decodeImage(image).buffer,kind==='products'?'products':'inventory'));
+      if (kind==='products' && input.removeBackground && images.length && !process.env.REMOVEBG_API_KEY) throw new TypeError('Configure REMOVEBG_API_KEY on the server to remove backgrounds.');
+      for (const image of images) {
+        const decoded=decodeImage(image);
+        if (kind==='products' && input.removeBackground) {
+          const form=new FormData();form.append('image_file',new Blob([decoded.buffer],{type:decoded.mime}),`product.${decoded.ext}`);form.append('size','auto');
+          const response=await fetch('https://api.remove.bg/v1.0/removebg',{method:'POST',headers:{'X-Api-Key':process.env.REMOVEBG_API_KEY},body:form,signal:AbortSignal.timeout(20000)});
+          if (!response.ok) throw new TypeError('Background removal failed. Check the remove.bg key and quota.');
+          keys.push(await r2.uploadPng(Buffer.from(await response.arrayBuffer()),'products'));
+        } else {
+          keys.push(await r2.uploadJpeg(decoded.buffer,kind==='products'?'products':'inventory'));
+        }
+      }
       const updated=kind==='products'
         ? await pool.query('UPDATE public.products SET name=$2,category=$3,description=$4,operation=$5,price_ngn=$6,stock_quantity=$7,image_keys=COALESCE($8,image_keys),image_key=COALESCE($9,image_key),main_image_index=CASE WHEN $8 IS NULL THEN main_image_index ELSE 0 END,updated_at=now() WHERE id=$1 RETURNING id',[itemId,name,label(input.cat,80),label(input.desc,500),label(input.operation,80),price,quantity,keys.length?keys:null,keys[0] || null])
         : await pool.query('UPDATE public.inventory_items SET name=$2,item_type=$3,sku=NULLIF($4,\'\'),quantity=$5,unit=$6,minimum_quantity=$7,location=$8,unit_cost=$9,brought_by=$10,acquired_at=$11,image_keys=COALESCE($12,image_keys) WHERE id=$1 RETURNING id',[itemId,name,label(input.type,80),label(input.sku,80),quantity,label(input.unit,20)||'pcs',min,label(input.loc,120),cost,label(input.broughtBy,120),acquired,keys.length?keys:null]);

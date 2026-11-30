@@ -257,24 +257,25 @@
         }
 
         .hero-card {
-            background: var(--surface, #fff);
+            background: transparent;
             border-radius: 14px;
-            padding: 6px;
+            padding: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
-            line-height: 0
+            line-height: 0;
+            display: grid;
+            place-items: center
         }
 
         .hero-card img {
-            width: 100%;
+            width: auto;
+            max-width: 100%;
+            max-height: 460px;
             height: auto;
-            border-radius: 10px;
-            display: block
+            display: block;
+            filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .14))
         }
 
         .trust {
-            border-top: 1px solid #ddd;
-            border-bottom: 1px solid #ddd;
             padding: 28px 0 30px;
             margin-top: clamp(28px, 5vw, 58px)
         }
@@ -300,34 +301,45 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            text-align: center;
-            color: #222
+            gap: 14px;
+            text-align: left;
+            color: var(--ink)
         }
 
-        .trust-mark {
-            display: grid;
-            place-items: center;
-            width: 42px;
-            height: 42px;
-            border: 1px solid #222;
-            border-radius: 50%;
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: -.04em;
+        .trust-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            display: block;
             flex: none
         }
 
+        .trust-logo.af {
+            width: 118px;
+            height: 36px
+        }
+
+        :root[data-theme="dark"] .trust-logo.af {
+            filter: brightness(0) invert(1)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) .trust-logo.af {
+                filter: brightness(0) invert(1)
+            }
+        }
+
         .trust-name {
-            font-size: clamp(12px, 1.5vw, 16px);
+            font-size: clamp(12px, 1.5vw, 15px);
             font-weight: 500;
-            letter-spacing: -.03em
+            letter-spacing: -.03em;
+            color: var(--ink)
         }
 
         .trust-name small {
             display: block;
-            font-size: 9px;
-            color: #777;
+            font-size: 9.5px;
+            color: var(--mute);
             font-weight: 400;
             letter-spacing: 0;
             margin-top: 3px
@@ -426,15 +438,14 @@
 
         .pc .art {
             align-self: center;
-            width: fit-content;
-            max-width: 100%;
-            margin-top: 18px;
-            padding: 6px;
-            border-radius: 14px;
-            background: var(--surface, #fff);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
-            overflow: hidden;
-            line-height: 0
+            width: 100%;
+            margin-top: 22px;
+            padding: 8px 0 4px;
+            background: transparent;
+            overflow: visible;
+            line-height: 0;
+            display: grid;
+            place-items: center
         }
 
         .pc .art svg {
@@ -446,10 +457,10 @@
         .pc .art img {
             width: auto;
             max-width: 100%;
-            max-height: 440px;
+            max-height: 380px;
             height: auto;
-            border-radius: 10px;
-            display: block
+            display: block;
+            filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .16))
         }
 
         .pc.dark {
@@ -462,8 +473,12 @@
         }
 
         .pc.dark .art {
-            background: #222;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, .35)
+            background: transparent;
+            box-shadow: none
+        }
+
+        .pc.dark .art img {
+            filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .55))
         }
 
         .row2 {
@@ -475,19 +490,19 @@
         }
 
         .row2 .stage {
-            width: fit-content;
-            max-width: 100%;
+            width: 100%;
             justify-self: center;
-            padding: 8px;
+            padding: 24px 16px;
             border-radius: 16px
         }
 
         .row2 .stage img {
-            width: 100%;
-            max-width: 380px;
+            width: auto;
+            max-width: min(100%, 340px);
+            max-height: 460px;
             height: auto;
-            border-radius: 12px;
-            display: block
+            display: block;
+            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .16))
         }
 
         .list {
@@ -790,101 +805,97 @@
 
         <section class="hero">
             <h1>Straitgate</h1>
-            <p class="lead">From heavy-gauge iron entrance doors and smooth-gliding estate gates to bespoke chairs and
-                furniture—crafted in our Lagos workshop to handle coastal humidity, daily traffic and modern living.</p>
+            <p class="lead">Custom steel doors, driveway gates and handcrafted furniture made in our Lagos workshop for
+                homes, estates and commercial spaces.</p>
             <div class="cta"><a class="btn l" href="straitgate-catalog.html">Explore the collection</a><a class="btn"
                     href="metal-doors-furniture.html">Our craft &amp; furniture</a></div>
         </section>
         <div class="stage rv" role="img"
-            aria-label="Straitgate luxury double entrance door, vertical-slat security door and architectural estate gate">
+            aria-label="Straitgate luxury double entrance door, vertical-slat security door and walnut interior door">
             <div class="hero-trio">
-                <div class="hero-card"><img src="/img/img0.jpg" alt="Straitgate double entrance door"
+                <div class="hero-card"><img src="/img/img0.png" alt="Straitgate double entrance door"
                         fetchpriority="high" decoding="async"></div>
-                <div class="hero-card"><img src="/img/img1.jpg"
+                <div class="hero-card"><img src="/img/img1.png"
                         alt="Straitgate steel-and-wood vertical slat security door" fetchpriority="high"
                         decoding="async"></div>
-                <div class="hero-card wide"><img src="/img/img9.jpg"
-                        alt="Straitgate illuminated architectural estate gate" fetchpriority="high" decoding="async">
+                <div class="hero-card wide"><img src="/img/img10.png"
+                        alt="Straitgate walnut finish door with black linear inlay" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </div>
 
         <section class="trust" aria-labelledby="trust-title">
-            <h2 id="trust-title">Commissioned by teams that take security and durability seriously</h2>
+            <h2 id="trust-title">Trusted by</h2>
             <div class="trust-list">
-                <div class="trust-item" aria-label="Air France"><span class="trust-mark"
-                        style="color:#163b75;border-color:#163b75">AF</span><span class="trust-name"
-                        style="color:#163b75">AIR FRANCE<small>Air transport</small></span></div>
-                <div class="trust-item" aria-label="Nigerian Army"><span class="trust-mark"
-                        style="border-color:#5d7431;color:#5d7431">★</span><span class="trust-name"
-                        style="color:#5d7431">NIGERIAN ARMY<small>Defence</small></span></div>
-                <div class="trust-item" aria-label="Lagos State Polytechnic"><span class="trust-mark"
-                        style="border-color:#08783d;color:#08783d">LSP</span><span class="trust-name"
-                        style="color:#08783d">LAGOS STATE POLYTECHNIC<small>Education</small></span></div>
+                <div class="trust-item" aria-label="Air France"><img class="trust-logo af" src="/img/logo-airfrance.png"
+                        alt="Air France logo" loading="lazy" decoding="async"><span class="trust-name">AIR
+                        FRANCE<small>Air transport</small></span></div>
+                <div class="trust-item" aria-label="Nigerian Army"><img class="trust-logo"
+                        src="/img/logo-nigerian-army.png" alt="Nigerian Army logo" loading="lazy"
+                        decoding="async"><span class="trust-name">NIGERIAN ARMY<small>Defence</small></span></div>
+                <div class="trust-item" aria-label="Lagos State Polytechnic"><img class="trust-logo"
+                        src="/img/logo-lasustech-fav.png" alt="Lagos State Polytechnic logo" loading="lazy"
+                        decoding="async"><span class="trust-name">LAGOS STATE
+                        POLYTECHNIC<small>Education</small></span></div>
             </div>
         </section>
 
         <section class="sec" id="about">
-            <p class="eyebrow rv">How we build</p>
-            <h2 class="big rv">Made to welcome the people you love, and keep out the ones you don’t.</h2>
+            <h2 class="big rv">Solid steelwork and furniture, built properly in Lagos.</h2>
             <div class="cols">
                 <div class="rv">
-                    <h3>Clean welds, honest weight</h3>
-                    <p>No paper-thin imported sheets or rattling frames. We build with thick-gauge steel, smooth ground
-                        joints and balanced hinges so every door closes with a quiet, solid feel.</p>
+                    <h3>Heavy-gauge steel</h3>
+                    <p>We work with thick steel sections, clean welds and heavy-duty hinges so your doors and gates hang
+                        straight and close smoothly for years.</p>
                 </div>
                 <div class="rv">
-                    <h3>Treated for Lagos weather</h3>
-                    <p>Salt air and heavy rain ruin cheap metalwork fast. Every door, gate and chair frame is anti-rust
-                        primed and finished to stay clean without peeling, rusting or fading.</p>
+                    <h3>Protected against rust</h3>
+                    <p>Every frame is properly ground, primed with anti-rust treatment and coated to hold up against
+                        outdoor rain, sun and humidity.</p>
                 </div>
                 <div class="rv">
-                    <h3>Workshop to your doorstep</h3>
-                    <p>Choose your design online with clear Naira pricing, skip the endless back-and-forth, and have it
-                        delivered straight to your home, estate or office.</p>
+                    <h3>Easy to order &amp; deliver</h3>
+                    <p>Browse available designs with clear prices in Naira, place your order online and have it
+                        delivered directly to your home, site or office.</p>
                 </div>
             </div>
         </section>
 
         <section class="sec">
-            <p class="eyebrow rv">What we make</p>
-            <h2 class="rv">Built for the threshold, the driveway and the living room.</h2>
+            <h2 class="rv">Doors, gates and furniture for every space.</h2>
             <div class="prods">
                 <article class="pc rv">
                     <h3>Iron &amp; security doors</h3>
-                    <p>Heavy-gauge steel and wrought iron entrance doors with multi-point deadbolts, concealed hinge
-                        pins and a solid, reassuring swing.</p>
-                    <div class="links"><a href="straitgate-catalog.html">Shop security doors &rsaquo;</a><a
-                            href="straitgate-product.html#monolith-p01">Monolith P·01 &rsaquo;</a></div>
-                    <div class="art"><img src="/img/img4.jpg"
+                    <p>Steel and wrought iron entrance doors fitted with multi-point locks, strong frames and durable
+                        wood or metal finishes.</p>
+                    <div class="links"><a href="straitgate-catalog.html">Shop security doors &rsaquo;</a></div>
+                    <div class="art"><img src="/img/img4.png"
                             alt="Straitgate dark entrance security door with horizontal steel inlays" loading="lazy"
                             decoding="async"></div>
                 </article>
                 <article class="pc rv">
                     <h3>Walkway &amp; pedestrian gates</h3>
-                    <p>Ventilated steel side gates that keep compounds secure while letting the evening breeze through,
-                        fitted with anti-lift hinges and slam latches.</p>
-                    <div class="links"><a href="straitgate-catalog.html">Shop pedestrian gates &rsaquo;</a><a
-                            href="straitgate-product.html#veil-d02">Veil D·02 &rsaquo;</a></div>
-                    <div class="art"><img src="/img/img3.jpg" alt="Straitgate vertical-fin steel pedestrian gate"
+                    <p>Slatted steel pedestrian and garden gates built for compound security, privacy and natural
+                        airflow.</p>
+                    <div class="links"><a href="straitgate-catalog.html">Shop pedestrian gates &rsaquo;</a></div>
+                    <div class="art"><img src="/img/img3.png" alt="Straitgate vertical-fin steel pedestrian gate"
                             loading="lazy" decoding="async"></div>
                 </article>
                 <article class="pc dark rv">
                     <h3>Sliding &amp; estate gates</h3>
-                    <p>Quiet-rolling driveway gates engineered on reinforced tracks—ready for manual push or automatic
-                        remote-control motors.</p>
-                    <div class="links"><a href="straitgate-catalog.html">Shop driveway gates &rsaquo;</a><a
-                            href="straitgate-product.html#linear-g04">Linear G·04 &rsaquo;</a></div>
-                    <div class="art"><img src="/img/img8.jpg"
+                    <p>Smooth-rolling main driveway gates built on reinforced tracks, ready for manual use or automatic
+                        gate motors.</p>
+                    <div class="links"><a href="straitgate-catalog.html">Shop driveway gates &rsaquo;</a></div>
+                    <div class="art"><img src="/img/img6.png"
                             alt="Straitgate matte black horizontal-panel sliding driveway gate" loading="lazy"
                             decoding="async"></div>
                 </article>
                 <article class="pc rv">
                     <h3>Chairs &amp; custom furniture</h3>
-                    <p>Sculpted dining chairs, accent seating, sliding barn doors, tables and architectural hardware
-                        crafted by our furniture makers to outlast trends.</p>
+                    <p>Chairs, tables, interior sliding doors and bespoke steel-and-wood furniture made for homes,
+                        offices and outdoor spaces.</p>
                     <div class="links"><a href="straitgate-catalog.html">Shop chairs &amp; furniture &rsaquo;</a></div>
-                    <div class="art"><img src="/img/img5.jpg"
+                    <div class="art"><img src="/img/img5.png"
                             alt="Straitgate custom horizontal-plank sliding door and interior craftsmanship"
                             loading="lazy" decoding="async"></div>
                 </article>
@@ -892,11 +903,11 @@
         </section>
 
         <section class="mission rv">
-            <p class="eyebrow" style="color:#3b4a1a">Our philosophy</p>
-            <h2>Strong enough to protect your home. Refined enough to belong in it.</h2>
-            <p>A security door shouldn&rsquo;t look like a bank vault, and a chair shouldn&rsquo;t wobble after a year.
-                At Straitgate, our welders and furniture makers treat steel like fine joinery—grinding every seam smooth
-                and pairing heavy-duty protection with warm, architectural lines.</p>
+            <p class="eyebrow" style="color:#3b4a1a">Our workshop</p>
+            <h2>Good materials. Clean fabrication. No shortcuts.</h2>
+            <p>Whether we are welding a main driveway gate, fitting a security entrance door or building custom
+                chairs and tables, we focus on accurate measurements, neat joints and finishes that look right in your
+                space.</p>
             <div class="cta" style="justify-content:flex-start"><a class="btn" href="straitgate-catalog.html">Browse the
                     catalog</a></div>
         </section>
@@ -905,44 +916,42 @@
             <div class="cols" style="margin-top:0">
                 <div class="rv">
                     <div class="num">100%</div>
-                    <p>anti-rust treated for Lagos coastal air</p>
+                    <p>primed and treated against rust</p>
                 </div>
                 <div class="rv">
                     <div class="num">5-pt</div>
-                    <p>multi-point locking on signature entrance doors</p>
+                    <p>multi-point locking on security doors</p>
                 </div>
                 <div class="rv">
                     <div class="num">Direct</div>
-                    <p>workshop-to-doorstep delivery across Lagos &amp; Nigeria</p>
+                    <p>delivery across Lagos and nationwide</p>
                 </div>
             </div>
         </section>
 
         <section class="sec">
-            <p class="eyebrow rv">The Straitgate difference</p>
             <div class="row2">
-                <div class="stage rv"><img src="/img/img11.jpg"
+                <div class="stage rv"><img src="/img/img11.png"
                         alt="Straitgate walnut finish door with flush gold inlays and handle detail" loading="lazy"
                         decoding="async"></div>
                 <div>
-                    <h2 class="rv" style="font-size:clamp(34px,5vw,60px)">You feel the quality the moment you pull the
-                        handle.</h2>
+                    <h2 class="rv" style="font-size:clamp(34px,5vw,60px)">Built to fit and made to last.</h2>
                     <div class="list rv" style="margin-top:24px">
-                        <div>Heavy-gauge Nigerian craftsmanship <span>Built in Lagos, not flimsy flat-pack
-                                imports</span></div>
-                        <div>Flush, invisible weld seams <span>Hand-ground smooth before priming and coating</span>
+                        <div>Import-grade quality <span>Built in Lagos to international import standards for doors,
+                                gates and furniture</span></div>
+                        <div>Smooth, neat finishing <span>Welds are ground flush before priming and painting</span>
                         </div>
-                        <div>Weatherproof satin finishes <span>Matte black, charcoal and custom architectural
-                                tones</span></div>
-                        <div>Ready for automation &amp; smart locks <span>Pre-reinforced for gate motors, keypads and
-                                deadbolts</span></div>
+                        <div>Durable coatings <span>Available in matte black, charcoal and wood-grain finishes</span>
+                        </div>
+                        <div>Automation-ready <span>Gates and doors prepared for motors, smart locks and keypads</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="final">
-            <h2 class="rv" style="max-width:10em;margin:0 auto">Give your space the entrance—and furniture—it deserves.
+            <h2 class="rv" style="max-width:10em;margin:0 auto">Find the right door, gate or furniture for your project.
             </h2>
             <div class="cta rv"><a class="btn l" href="straitgate-catalog.html">Shop the collection</a></div>
         </section>

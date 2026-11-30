@@ -9,7 +9,7 @@ function productUrl(origin, product) {
 function productPage(template, product, origin) {
   const url = productUrl(origin, product);
   const title = `${product.name} | ${product.category} | Straitgate`;
-  const description = String(product.description || `Order ${product.name} (${product.category}) online from Straitgate Lagos — Nigeria's premier furniture maker and manufacturer of iron doors, security doors, chairs, and gates.`).trim().slice(0, 160);
+  const description = String(product.description || `Order ${product.name} (${product.category}) online from Straitgate Lagos, Nigeria's premier furniture maker and manufacturer of iron doors, security doors, chairs, and gates.`).trim().slice(0, 160);
   const imageUrl = product.image ? origin + product.image : '';
   const schema = {'@context':'https://schema.org','@type':'Product',name:product.name,description,image:imageUrl || undefined,sku:product.slug,brand:{'@type':'Brand',name:'Straitgate'},manufacturer:{'@type':'LocalBusiness',name:'Straitgate',address:{'@type':'PostalAddress',addressLocality:'Lagos',addressRegion:'Lagos State',addressCountry:'NG'}},offers:{'@type':'Offer',url,priceCurrency:'NGN',price:product.price,areaServed:{'@type':'City',name:'Lagos'},availability:product.stockQuantity === 0 ? 'https://schema.org/OutOfStock' : product.stockQuantity === null ? undefined : 'https://schema.org/InStock'}};
   const breadcrumb = {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Straitgate Lagos',item:`${origin}/`},{'@type':'ListItem',position:2,name:'Doors, Chairs & Furniture Catalog',item:`${origin}/straitgate-catalog.html`},{'@type':'ListItem',position:3,name:product.name,item:url}]};
